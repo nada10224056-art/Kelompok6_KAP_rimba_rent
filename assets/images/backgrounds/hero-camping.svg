@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" width="1440" height="720">
+  <defs>
+    <linearGradient id="heroSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#022C4D"/>
+      <stop offset="45%" stop-color="#0770CD"/>
+      <stop offset="80%" stop-color="#0194F3"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#FF5E1F"/>
+    </linearGradient>
+    <linearGradient id="tentMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF5E1F"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="tentSecond" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="lakeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#032B44"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="720" fill="url(#heroSky)"/>
+  <!-- Stars -->
+  <circle cx="180" cy="90" r="2.5" fill="#fff" opacity="0.8"/>
+  <circle cx="340" cy="60" r="2" fill="#fff" opacity="0.6"/>
+  <circle cx="520" cy="110" r="3" fill="#fff" opacity="0.7"/>
+  <circle cx="780" cy="70" r="2" fill="#fff" opacity="0.8"/>
+  <circle cx="960" cy="105" r="2.5" fill="#fff" opacity="0.6"/>
+  <circle cx="1220" cy="80" r="3" fill="#fff" opacity="0.7"/>
+  <!-- Sun / Moon Glow -->
+  <circle cx="1080" cy="210" r="110" fill="url(#sunGlow)" opacity="0.22"/>
+  <circle cx="1080" cy="210" r="70" fill="url(#sunGlow)" opacity="0.85"/>
+  <!-- Far Mountain Range -->
+  <polygon points="0,470 240,210 510,470" fill="#063963" opacity="0.7"/>
+  <polygon points="240,210 305,280 245,262 185,282" fill="#E0F2FE" opacity="0.4"/>
+  <polygon points="350,470 690,150 1020,470" fill="#042B4B" opacity="0.85"/>
+  <polygon points="690,150 775,240 700,218 615,245" fill="#E0F2FE" opacity="0.5"/>
+  <polygon points="820,470 1160,200 1440,470" fill="#063963" opacity="0.75"/>
+  <!-- Mountain Lake -->
+  <rect x="0" y="460" width="1440" height="120" fill="url(#lakeGrad)"/>
+  <ellipse cx="1080" cy="495" rx="95" ry="10" fill="#FDE047" opacity="0.25"/>
+  <ellipse cx="1080" cy="515" rx="65" ry="6" fill="#FDE047" opacity="0.2"/>
+  <!-- Foreground Hills & Pine Forest -->
+  <path d="M0,510 Q380,455 780,515 T1440,500 L1440,720 L0,720 Z" fill="#052E24"/>
+  <path d="M0,560 Q520,510 1040,555 T1440,545 L1440,720 L0,720 Z" fill="#031D17"/>
+  <!-- Pine Trees Left & Right -->
+  <polygon points="110,530 145,410 180,530" fill="#064E3B"/>
+  <polygon points="118,480 145,380 172,480" fill="#047857"/>
+  <polygon points="195,545 225,440 255,545" fill="#064E3B"/>
+  <polygon points="1240,535 1280,400 1320,535" fill="#064E3B"/>
+  <polygon points="1248,480 1280,365 1312,480" fill="#047857"/>
+  <!-- Glowing Main Dome Tent -->
+  <polygon points="480,605 630,415 780,605" fill="url(#tentMain)"/>
+  <polygon points="630,415 630,605 780,605" fill="#000" opacity="0.24"/>
+  <polygon points="575,605 630,475 685,605" fill="#0F172A"/>
+  <polygon points="588,605 630,495 672,605" fill="#FEF08A" opacity="0.9"/>
+  <!-- Second Dome Tent -->
+  <polygon points="840,595 945,455 1050,595" fill="url(#tentSecond)"/>
+  <polygon points="945,455 945,595 1050,595" fill="#000" opacity="0.22"/>
+  <polygon points="908,595 945,500 982,595" fill="#FEF08A" opacity="0.8"/>
+  <!-- Campfire -->
+  <circle cx="765" cy="625" r="42" fill="#FF5E1F" opacity="0.25"/>
+  <path d="M750,625 Q765,565 780,625 Z" fill="#FF5E1F"/>
+  <path d="M756,625 Q765,582 774,625 Z" fill="#FDE047"/>
+  <rect x="742" y="622" width="46" height="8" rx="4" fill="#78350F"/>
+</svg>

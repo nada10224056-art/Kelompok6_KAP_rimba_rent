@@ -1,0 +1,2660 @@
+/* ==========================================================================
+   RIMBA RENT - AUTHENTIC TRAVELOKA UI/UX DESIGN SYSTEM (desain.md v5.0)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+    --primary-blue: #0194F3;
+    --primary-blue-hover: #007CE8;
+    --primary-blue-light: #EBF8FF;
+    --dark-blue: #0770CD;
+    --navy-blue: #02457A;
+    --primary-orange: #FF5E1F;
+    --primary-orange-hover: #E04D12;
+    --primary-orange-light: #FFF2EC;
+
+    --bg-light: #F7F9FA;
+    --surface-white: #FFFFFF;
+    --border-color: #CBD5E1;
+    --border-subtle: #E2E8F0;
+
+    --text-primary: #03121A;
+    --text-secondary: #687176;
+    --text-muted: #94A3B8;
+
+    --status-green: #00875A;
+    --status-green-bg: #E6F4EA;
+    --status-red: #D93025;
+    --status-red-bg: #FCE8E6;
+    --status-yellow: #F59E0B;
+    --status-yellow-bg: #FEF3C7;
+
+    --footer-bg: #1B242C;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+
+    --shadow-header: 0 1px 4px rgba(3, 18, 26, 0.08);
+    --shadow-card: 0 2px 8px rgba(3, 18, 26, 0.08);
+    --shadow-card-hover: 0 10px 24px rgba(3, 18, 26, 0.14);
+    --shadow-omnibox: 0 12px 32px rgba(3, 18, 26, 0.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.tvk-container {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+
+/* ==========================================================================
+   1. UNIFIED FIRST SCREEN (HERO + OMNIBOX + KUPON PENGGUNA BARU)
+   ========================================================================== */
+.tvk-first-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--surface-white);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 24px;
+}
+
+.tvk-hero-stage {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-bottom: 34px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tvk-hero-natural-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(3, 18, 26, 0.56) 0%,
+        rgba(3, 18, 26, 0.20) 32%,
+        rgba(3, 18, 26, 0.12) 68%,
+        rgba(3, 18, 26, 0.36) 100%
+    );
+    pointer-events: none;
+}
+
+.tvk-hero-stage-inner {
+    position: relative;
+    z-index: 10;
+    padding-top: 18px;
+    width: 100%;
+    margin-block: auto;
+}
+
+.tvk-hero-main-heading {
+    text-align: center;
+    color: #FFFFFF;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.tvk-first-screen-coupons {
+    padding-top: 22px;
+    padding-bottom: 4px;
+    width: 100%;
+}
+
+/* Header Base */
+.tvk-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tvk-header-over-hero {
+    background: transparent;
+}
+
+.tvk-header-over-hero .tvk-header-corner-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 58px;
+    background: linear-gradient(135deg, #02457A 0%, #0770CD 100%);
+    border-bottom-right-radius: 64px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.tvk-header-solid,
+.tvk-header.is-scrolled {
+    background: var(--surface-white);
+    box-shadow: var(--shadow-header);
+}
+
+.tvk-header-solid .tvk-header-corner-shape,
+.tvk-header.is-scrolled .tvk-header-corner-shape {
+    display: none;
+}
+
+/* PENTING: z-index navbar-main (50) lebih tinggi dari subnav-bar (1) agar dropdown user tidak pernah tertimpa teks subnav */
+.tvk-navbar-main {
+    position: relative;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 58px;
+}
+
+.tvk-brand {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.tvk-brand-wordmark {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.tvk-header-over-hero:not(.is-scrolled) .tvk-brand-wordmark,
+.tvk-header-over-hero:not(.is-scrolled) .tvk-brand-bird {
+    color: #FFFFFF;
+}
+
+.tvk-header-solid .tvk-brand-wordmark,
+.tvk-header.is-scrolled .tvk-brand-wordmark {
+    color: var(--text-primary);
+}
+
+.tvk-header-solid .tvk-brand-bird,
+.tvk-header.is-scrolled .tvk-brand-bird {
+    color: var(--primary-blue);
+}
+
+/* Main Nav Links */
+.tvk-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.tvk-flag-item,
+.tvk-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: transparent;
+    border: none;
+}
+
+.tvk-nav-item {
+    cursor: pointer;
+}
+
+.tvk-header-over-hero:not(.is-scrolled) .tvk-flag-item,
+.tvk-header-over-hero:not(.is-scrolled) .tvk-nav-item {
+    color: #FFFFFF;
+}
+
+.tvk-header-over-hero:not(.is-scrolled) .tvk-nav-item:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.tvk-header-solid .tvk-flag-item,
+.tvk-header-solid .tvk-nav-item,
+.tvk-header.is-scrolled .tvk-flag-item,
+.tvk-header.is-scrolled .tvk-nav-item {
+    color: var(--text-primary);
+}
+
+.tvk-header-solid .tvk-nav-item:hover,
+.tvk-header.is-scrolled .tvk-nav-item:hover {
+    background: var(--bg-light);
+    color: var(--primary-blue);
+}
+
+.tvk-id-flag {
+    width: 18px;
+    height: 13px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #E11D48 50%, #FFFFFF 50%);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    display: inline-block;
+}
+
+.tvk-promo-badge-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #10B981;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tvk-auth-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.tvk-btn-login-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1.5px solid #FFFFFF;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text-primary);
+}
+
+.tvk-header-solid .tvk-btn-login-pill,
+.tvk-header.is-scrolled .tvk-btn-login-pill {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    background: #FFFFFF;
+}
+
+.tvk-btn-register-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--primary-blue);
+    color: #FFFFFF;
+}
+
+.tvk-btn-register-pill:hover {
+    background: var(--primary-blue-hover);
+    color: #FFFFFF;
+}
+
+/* Sub-nav Bar (Baris Bawah Header, z-index: 1 di bawah dropdown user) */
+.tvk-subnav-bar {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.tvk-header-solid .tvk-subnav-bar,
+.tvk-header.is-scrolled .tvk-subnav-bar {
+    background: var(--surface-white);
+    border-top-color: var(--border-subtle);
+    border-bottom-color: var(--border-subtle);
+}
+
+.tvk-subnav-inner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 8px;
+}
+
+.tvk-subnav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.tvk-subnav-link {
+    flex: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 2px 4px;
+}
+
+.tvk-header-over-hero:not(.is-scrolled) .tvk-subnav-link {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.tvk-header-over-hero:not(.is-scrolled) .tvk-subnav-link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.tvk-header-solid .tvk-subnav-link,
+.tvk-header.is-scrolled .tvk-subnav-link {
+    color: var(--text-secondary);
+}
+
+.tvk-header-solid .tvk-subnav-link:hover,
+.tvk-header.is-scrolled .tvk-subnav-link:hover {
+    color: var(--primary-blue);
+}
+
+/* ==========================================================================
+   2. TRAVELOKA OMNIBOX SEARCH CARD & DUAL-MONTH CALENDAR POPOVER
+   ========================================================================== */
+.tvk-omnibox-card {
+    max-width: 1030px;
+    margin-inline: auto;
+    background: var(--surface-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-omnibox);
+    padding: 16px 24px 18px;
+    position: relative;
+    z-index: 30;
+}
+
+.tvk-omnibox-tabs {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: inline proximity;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    scrollbar-width: none;
+}
+
+.tvk-omnibox-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tvk-omnibox-tab {
+    flex: none;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 106px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tvk-omnibox-tab:hover {
+    background: var(--bg-light);
+    color: var(--text-primary);
+}
+
+.tvk-omnibox-tab[aria-selected="true"] {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(1, 148, 243, 0.3);
+}
+
+.tvk-omnibox-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 18px 3px;
+    border-block-end: 2.5px solid #FFFFFF;
+    border-radius: 2px;
+}
+
+.tvk-tab-svg-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tvk-tab-label {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.tvk-tab-floating-badge {
+    position: absolute;
+    top: -4px;
+    background: #FDE047;
+    color: #03121A;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.tvk-tabpanel-inner {
+    padding-top: 14px;
+}
+
+.tvk-omnibox-subpills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.tvk-subpill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    background: #F1F5F9;
+    color: var(--primary-blue);
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.tvk-subpill.active,
+.tvk-subpill:hover {
+    background: var(--primary-blue-light);
+    color: var(--primary-blue);
+    box-shadow: inset 0 0 0 1.5px var(--primary-blue);
+}
+
+/* Joined Search Bar (3-Column & 2-Column Variants) */
+.tvk-joined-labels {
+    display: grid;
+    grid-template-columns: 1.35fr 1.25fr 1fr 54px;
+    gap: 0;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.tvk-joined-2col-labels {
+    grid-template-columns: 1.3fr 1fr 56px;
+}
+
+.tvk-joined-labels span {
+    padding-left: 4px;
+}
+
+.tvk-joined-bar {
+    display: grid;
+    grid-template-columns: 1.35fr 1.25fr 1fr 54px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--surface-white);
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tvk-joined-2col-bar {
+    grid-template-columns: 1.3fr 1fr 56px;
+}
+
+/* Search Results List (Muncul dulu paket tersedia sebelum Checkout) */
+.tvk-search-results-list {
+    display: grid;
+    gap: 16px;
+}
+
+.tvk-search-result-item {
+    display: grid;
+    grid-template-columns: 220px 1fr 230px;
+    gap: 20px;
+    align-items: center;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-light);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tvk-search-result-item:hover {
+    border-color: var(--primary-blue);
+    background: var(--surface-white);
+    box-shadow: var(--shadow-card);
+}
+
+.tvk-sri-thumb {
+    position: relative;
+    height: 140px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--navy-blue);
+}
+
+.tvk-sri-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tvk-sri-Checkout {
+    text-align: right;
+    border-left: 1px dashed var(--border-color);
+    padding-left: 18px;
+}
+
+.tvk-joined-bar:focus-within {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(1, 148, 243, 0.14);
+}
+
+.tvk-joined-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-right: 1px solid var(--border-subtle);
+    min-width: 0;
+    position: relative;
+}
+
+.tvk-cell-icon {
+    color: var(--primary-blue);
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.tvk-joined-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 14px;
+    outline: none;
+    min-width: 0;
+}
+
+.tvk-picker-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+.tvk-picker-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tvk-joined-submit {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+    border: none;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.tvk-joined-submit:hover {
+    background: var(--primary-blue-hover);
+}
+
+/* Popover Kalender 2 Bulan & Guest Stepper (Persis Traveloka Screenshot 3) */
+.tvk-omnibox-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: var(--surface-white);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(3, 18, 26, 0.24);
+    border: 1px solid var(--border-subtle);
+    padding: 20px;
+    z-index: 200;
+}
+
+.tvk-date-popover-box {
+    width: 610px;
+}
+
+.tvk-guest-popover-box {
+    width: 320px;
+    right: 0;
+    left: auto;
+}
+
+.tvk-pop-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.tvk-pop-date-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tvk-pop-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.tvk-pop-date-col strong {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.tvk-dual-calendar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.tvk-cal-month-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.tvk-cal-nav-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-white);
+    color: var(--primary-blue);
+    cursor: pointer;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tvk-cal-nav-btn:hover {
+    background: var(--primary-blue-light);
+}
+
+.tvk-cal-weekdays,
+.tvk-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.tvk-cal-weekdays span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding-block: 4px;
+}
+
+.tvk-cal-weekdays span:last-child {
+    color: var(--status-red);
+}
+
+.tvk-cal-day {
+    height: 34px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.tvk-cal-day:hover:not(:disabled) {
+    background: var(--primary-blue-light);
+    color: var(--primary-blue);
+}
+
+.tvk-cal-day:disabled {
+    color: #CBD5E1;
+    cursor: not-allowed;
+}
+
+.tvk-cal-day.is-sunday:not(:disabled):not(.is-selected):not(.is-in-range) {
+    color: var(--status-red);
+}
+
+.tvk-cal-day.is-selected {
+    background: var(--primary-blue) !important;
+    color: #FFFFFF !important;
+    border-radius: var(--radius-pill);
+}
+
+.tvk-cal-day.is-in-range {
+    background: var(--primary-blue-light);
+    color: var(--primary-blue);
+    border-radius: 0;
+}
+
+/* Guest Stepper Popover */
+.tvk-stepper-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tvk-stepper-row strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.tvk-stepper-row small {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.tvk-stepper-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tvk-step-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-light);
+    color: var(--primary-blue);
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tvk-step-btn:hover {
+    background: var(--primary-blue-light);
+    border-color: var(--primary-blue);
+}
+
+.tvk-stepper-controls span {
+    font-weight: 800;
+    font-size: 14px;
+    min-width: 18px;
+    text-align: center;
+}
+
+.tvk-omnibox-trusted {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.tvk-omnibox-trusted strong {
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   3. KUPON PENGGUNA BARU (Persis Kartu Voucher Traveloka)
+   ========================================================================== */
+.tvk-section {
+    padding-block: 28px;
+}
+
+.tvk-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.tvk-section-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+}
+
+.tvk-section-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.tvk-coupon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+}
+
+.tvk-coupon-card {
+    background: var(--surface-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-subtle);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tvk-coupon-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.tvk-coupon-icon-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tvk-coupon-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.tvk-coupon-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.tvk-coupon-info-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.tvk-coupon-divider {
+    border-top: 1px dashed var(--border-subtle);
+    margin-block: 10px;
+}
+
+.tvk-coupon-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tvk-coupon-code-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+}
+
+.tvk-coupon-code {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+}
+
+.tvk-btn-copy-pill {
+    background: var(--primary-blue-light);
+    color: var(--primary-blue);
+    border: none;
+    padding: 5px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tvk-btn-copy-pill:hover {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   4. COMMON BUTTONS, RED DELETE BUTTON & USER DROPDOWN
+   ========================================================================== */
+.tvk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tvk-btn-sm {
+    padding: 7px 14px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.tvk-btn-lg {
+    padding: 13px 24px;
+    font-size: 15px;
+}
+
+.tvk-btn-pill {
+    border-radius: var(--radius-pill);
+}
+
+.tvk-btn-primary {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+}
+
+.tvk-btn-primary:hover {
+    background: var(--primary-blue-hover);
+    color: #FFFFFF;
+}
+
+.tvk-btn-orange {
+    background: var(--primary-orange);
+    color: #FFFFFF;
+}
+
+.tvk-btn-orange:hover {
+    background: var(--primary-orange-hover);
+    color: #FFFFFF;
+}
+
+.tvk-btn-outline-blue {
+    background: var(--surface-white);
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.tvk-btn-outline-blue:hover {
+    background: var(--primary-blue-light);
+}
+
+.tvk-btn-ghost {
+    background: var(--bg-light);
+    color: var(--text-secondary);
+    border-color: var(--border-subtle);
+}
+
+.tvk-btn-ghost:hover {
+    background: #E2E8F0;
+    color: var(--text-primary);
+}
+
+/* Tombol Hapus Merah Tegas (Admin & Pembatalan) */
+.tvk-btn-danger {
+    background: #FEE2E2;
+    color: var(--status-red);
+    border-color: #FECACA;
+}
+
+.tvk-btn-danger:hover {
+    background: var(--status-red);
+    color: #FFFFFF;
+    border-color: var(--status-red);
+}
+
+.tvk-btn-copy {
+    background: var(--primary-blue-light);
+    color: var(--primary-blue);
+    border: none;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tvk-badge-blue {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--primary-blue-light);
+    color: var(--dark-blue);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+}
+
+.tvk-strip-badge {
+    background: var(--primary-orange);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.04em;
+}
+
+.tvk-badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+}
+
+.tvk-status-success {
+    background: var(--status-green-bg);
+    color: var(--status-green);
+}
+
+.tvk-status-warning {
+    background: var(--status-yellow-bg);
+    color: #B45309;
+}
+
+.tvk-status-danger {
+    background: var(--status-red-bg);
+    color: var(--status-red);
+}
+
+/* User Menu Dropdown (Fix warna teks & z-index) */
+.tvk-user-menu {
+    position: relative;
+    z-index: 100;
+}
+
+.tvk-user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-white);
+    border: 1px solid var(--border-subtle);
+    padding: 4px 12px 4px 5px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.tvk-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary-blue);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.tvk-user-dropdown {
+    display: none;
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-end: 0;
+    min-inline-size: 225px;
+    background: var(--surface-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-omnibox);
+    border: 1px solid var(--border-subtle);
+    padding: 8px;
+    z-index: 999;
+}
+
+.tvk-user-menu.open .tvk-user-dropdown,
+.tvk-user-menu:focus-within .tvk-user-dropdown {
+    display: block;
+}
+
+.tvk-dropdown-header {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-white);
+}
+
+.tvk-dropdown-user-title {
+    color: var(--text-primary) !important;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.tvk-dropdown-header small {
+    color: var(--primary-blue);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tvk-user-dropdown a,
+.tvk-user-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.tvk-user-dropdown a:hover,
+.tvk-user-dropdown button:hover {
+    background: var(--bg-light);
+    color: var(--primary-blue);
+}
+
+.tvk-user-dropdown hr {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    margin: 6px 0;
+}
+
+.tvk-logout-link {
+    color: var(--status-red) !important;
+}
+
+/* Alerts */
+.tvk-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    margin-block: 14px;
+    font-weight: 600;
+    font-size: 13px;
+    box-shadow: var(--shadow-card);
+}
+
+.tvk-alert-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tvk-alert-success {
+    background: var(--status-green-bg);
+    color: var(--status-green);
+    border: 1px solid rgba(0, 135, 90, 0.25);
+}
+
+.tvk-alert-error {
+    background: var(--status-red-bg);
+    color: var(--status-red);
+    border: 1px solid rgba(217, 48, 37, 0.25);
+}
+
+.tvk-alert-warning {
+    background: var(--status-yellow-bg);
+    color: #92400E;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.tvk-alert-info {
+    background: var(--primary-blue-light);
+    color: var(--dark-blue);
+    border: 1px solid rgba(1, 148, 243, 0.25);
+}
+
+.tvk-alert-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: inherit;
+    opacity: 0.7;
+    padding: 4px;
+}
+
+/* ==========================================================================
+   5. PACKAGE CATALOG CARDS & FILTER CHIPS
+   ========================================================================== */
+.tvk-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tvk-chip-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.tvk-chip {
+    background: var(--surface-white);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.tvk-chip:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.tvk-chip.active {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+    border-color: var(--primary-blue);
+}
+
+.tvk-input-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--surface-white);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.tvk-paket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+}
+
+.tvk-paket-card {
+    background: var(--surface-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tvk-paket-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.tvk-paket-thumb {
+    position: relative;
+    height: 175px;
+    background: var(--navy-blue);
+    overflow: hidden;
+}
+
+.tvk-paket-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.tvk-paket-card:hover .tvk-paket-thumb img {
+    transform: scale(1.04);
+}
+
+.tvk-thumb-badge-left {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(3, 18, 26, 0.76);
+    backdrop-filter: blur(4px);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tvk-thumb-badge-right {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--primary-orange);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: var(--radius-sm);
+}
+
+.tvk-paket-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tvk-paket-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.tvk-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.tvk-rating-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--primary-blue);
+    font-weight: 800;
+}
+
+.tvk-rating-reviews {
+    color: var(--text-secondary);
+}
+
+.tvk-gear-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+
+.tvk-gear-tag {
+    background: var(--bg-light);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border-subtle);
+}
+
+.tvk-price-block {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.tvk-price-strike {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.tvk-price-main {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--primary-orange);
+}
+
+.tvk-price-unit {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.tvk-paket-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE DATA TABLES (modern-web-guidance: responsive-table)
+   ========================================================================== */
+.table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(560px, 80vh);
+    container-type: inline-size;
+    background: var(--surface-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-subtle);
+}
+
+.tvk-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tvk-table caption {
+    text-align: left;
+    padding: 16px 20px;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tvk-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: #F1F5F9;
+}
+
+.tvk-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: nowrap;
+}
+
+.tvk-table td {
+    padding: 13px 16px;
+    font-size: 14px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+}
+
+.tvk-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+/* ==========================================================================
+   7. DESTINATION GRID & TEXT-ONLY VALUE PROPOSITION
+   ========================================================================== */
+.tvk-dest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 16px;
+}
+
+.tvk-dest-card {
+    position: relative;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    background: var(--navy-blue);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    color: #FFFFFF;
+}
+
+.tvk-dest-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(3, 18, 26, 0.85) 10%, rgba(3, 18, 26, 0.12) 70%);
+    z-index: 1;
+}
+
+.tvk-dest-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.tvk-dest-card:hover .tvk-dest-bg {
+    transform: scale(1.06);
+}
+
+.tvk-dest-info {
+    position: relative;
+    z-index: 2;
+}
+
+.tvk-dest-info h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.tvk-dest-info p {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Mengapa Sewa di Rimba Rent - Text Only Editorial Grid (Tanpa Ikon) */
+.tvk-vp-grid-textonly {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.tvk-vp-text-card {
+    background: var(--surface-white);
+    padding: 24px 22px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--primary-blue);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tvk-vp-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary-blue);
+    letter-spacing: 0.08em;
+}
+
+.tvk-vp-text-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.tvk-vp-text-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.tvk-info-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.tvk-surface-box {
+    background: var(--surface-white);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-subtle);
+}
+
+.tvk-rule-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.tvk-rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--bg-light);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.tvk-rule-check {
+    color: var(--status-green);
+    display: inline-flex;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   8. STANDAR E-VOUCHER RESMI & QRIS PAYMENT CARD (user/status.php)
+   ========================================================================== */
+.tvk-evoucher-doc {
+    background: var(--surface-white);
+    border-radius: 14px;
+    border: 1.5px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.tvk-evoucher-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 24px;
+    background: #F8FAFC;
+    border-bottom: 2px solid var(--primary-blue);
+    flex-wrap: wrap;
+}
+
+.tvk-evoucher-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+}
+
+.tvk-evoucher-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: monospace;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary-blue);
+    margin-top: 2px;
+}
+
+.tvk-evoucher-main-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    padding: 20px 24px;
+    align-items: center;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.tvk-evoucher-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.tvk-evoucher-qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.tvk-evoucher-schedule-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    background: var(--primary-blue-light);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tvk-evoucher-sched-col strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-top: 2px;
+}
+
+.tvk-evoucher-sched-col small {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.tvk-evoucher-sched-duration {
+    background: var(--surface-white);
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue);
+    font-weight: 800;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+}
+
+.tvk-evoucher-details-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tvk-evoucher-meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+.tvk-evoucher-meta-table td {
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tvk-evoucher-total-row td {
+    padding-top: 10px;
+    border-bottom: none;
+}
+
+.tvk-evoucher-footer-notes {
+    padding: 16px 24px;
+    background: #FFFBEB;
+    font-size: 12px;
+    color: #92400E;
+}
+
+.tvk-evoucher-footer-notes ol {
+    margin: 6px 0 0 18px;
+    display: grid;
+    gap: 4px;
+}
+
+/* QRIS Payment Card */
+.tvk-qris-box {
+    border: 1.5px solid #00875A;
+    border-radius: 12px;
+    padding: 14px;
+    background: #F0FDF4;
+}
+
+.tvk-qris-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.tvk-qris-card-visual {
+    background: var(--surface-white);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid var(--border-subtle);
+}
+
+.tvk-qris-merchant-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.tvk-qris-nmid {
+    font-size: 11px;
+    font-family: monospace;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.tvk-qris-svg-frame {
+    display: inline-flex;
+    padding: 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    cursor: pointer;
+    background: #FFFFFF;
+}
+
+/* ==========================================================================
+   9. STANDAR LAPORAN KEUANGAN PERUSAHAAN (admin/laporan.php)
+   ========================================================================== */
+.tvk-report-letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 3px double var(--text-primary);
+    flex-wrap: wrap;
+}
+
+.tvk-report-lh-right {
+    text-align: right;
+}
+
+.tvk-report-table-wrap {
+    overflow-x: auto;
+}
+
+.tvk-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tvk-report-table th,
+.tvk-report-table td {
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.tvk-report-table thead th {
+    background: #F1F5F9;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.tvk-report-table tfoot td {
+    background: #F8FAFC;
+    padding: 11px 12px;
+}
+
+.tvk-report-signature-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 16px;
+    flex-wrap: wrap;
+}
+
+.tvk-report-sign-box {
+    text-align: center;
+    min-width: 220px;
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   10. NATIVE DIALOG MODAL (modern-web-guidance: dialog)
+   ========================================================================== */
+dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(3, 18, 26, 0.6);
+    backdrop-filter: blur(2px);
+}
+
+.tvk-dialog {
+    margin: auto;
+    width: min(92vw, 560px);
+    max-height: 88vh;
+    border: none;
+    border-radius: 16px;
+    background: var(--surface-white);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-omnibox);
+    padding: 0;
+}
+
+.tvk-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.tvk-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tvk-dialog-header h2 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.tvk-dialog-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-light);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tvk-dialog-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+}
+
+.tvk-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   11. FORMS, AUTH & CHECKOUT FLOW
+   ========================================================================== */
+.tvk-form-group {
+    margin-bottom: 15px;
+}
+
+.tvk-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.tvk-form-group input,
+.tvk-form-group select,
+.tvk-form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-white);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.tvk-form-group input:focus,
+.tvk-form-group select:focus,
+.tvk-form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(1, 148, 243, 0.14);
+}
+
+.tvk-form-group input[readonly],
+.tvk-form-group textarea[readonly] {
+    background: #F1F5F9;
+    color: var(--text-secondary);
+}
+
+.tvk-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-block: 18px;
+    flex-wrap: wrap;
+}
+
+.tvk-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.tvk-step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.tvk-step.active {
+    color: var(--primary-blue);
+}
+
+.tvk-step.active .tvk-step-num {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+}
+
+.tvk-step.done {
+    color: var(--status-green);
+}
+
+.tvk-step.done .tvk-step-num {
+    background: var(--status-green);
+    color: #FFFFFF;
+}
+
+.tvk-step-line {
+    width: 36px;
+    height: 2px;
+    background: var(--border-subtle);
+}
+
+.tvk-checkout-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 44px;
+}
+
+.tvk-sticky-summary {
+    position: sticky;
+    top: 90px;
+}
+
+.tvk-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 7px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.tvk-summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 1.5px dashed var(--border-subtle);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   12. SEO DIRECTORY, MEGA FOOTER & ADMIN PANEL
+   ========================================================================== */
+.tvk-seo-directory {
+    background: var(--surface-white);
+    border-top: 1px solid var(--border-subtle);
+    padding-block: 32px;
+    margin-top: 32px;
+}
+
+.tvk-seo-heading {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.tvk-seo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.tvk-seo-grid h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.tvk-seo-grid ul {
+    list-style: none;
+    display: grid;
+    gap: 5px;
+}
+
+.tvk-seo-grid a {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.tvk-seo-grid a:hover {
+    color: var(--primary-blue);
+    text-decoration: underline;
+}
+
+.tvk-mega-footer {
+    background: var(--footer-bg);
+    color: #CBD5E1;
+    padding-block: 44px 28px;
+}
+
+.tvk-footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tvk-footer-address {
+    font-size: 13px;
+    margin-bottom: 14px;
+    color: #94A3B8;
+}
+
+.tvk-trust-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tvk-trust-chip {
+    background: rgba(255, 255, 255, 0.08);
+    color: #E2E8F0;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.tvk-footer-col h4 {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.tvk-footer-col ul {
+    list-style: none;
+    display: grid;
+    gap: 7px;
+}
+
+.tvk-footer-col a,
+.tvk-footer-link-btn {
+    color: #94A3B8;
+    font-size: 13px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+}
+
+.tvk-footer-col a:hover,
+.tvk-footer-link-btn:hover {
+    color: #FFFFFF;
+}
+
+.tvk-footer-subtext {
+    font-size: 12px;
+    color: #94A3B8;
+    margin-bottom: 10px;
+}
+
+.tvk-payment-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tvk-pay-badge {
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 5px;
+}
+
+.tvk-footer-bottom {
+    padding-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: #64748B;
+}
+
+.tvk-floating-help {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 850;
+    background: var(--primary-blue);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 11px 18px;
+    box-shadow: 0 6px 18px rgba(1, 148, 243, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tvk-toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.tvk-toast {
+    background: var(--text-primary);
+    color: #FFFFFF;
+    padding: 11px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--shadow-omnibox);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tvk-mobile-bottom-nav {
+    display: none;
+}
+
+/* Admin Layout */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-light);
+}
+
+.admin-sidebar {
+    width: 255px;
+    background: var(--footer-bg);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--primary-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.admin-header p {
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+.admin-menu {
+    list-style: none;
+    padding: 12px;
+    display: grid;
+    gap: 4px;
+    flex: 1;
+}
+
+.admin-menu a {
+    color: #CBD5E1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.admin-menu a.active,
+.admin-menu a[aria-current="page"] {
+    background: var(--primary-blue);
+    color: #FFFFFF;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 26px 30px;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.admin-topbar h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--surface-white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--primary-blue);
+}
+
+.stat-card.green { border-left-color: var(--status-green); }
+.stat-card.orange { border-left-color: var(--primary-orange); }
+.stat-card.yellow { border-left-color: var(--status-yellow); }
+.stat-card.red { border-left-color: var(--status-red); }
+
+.stat-card .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.stat-card h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-block: 6px;
+}
+
+/* ==========================================================================
+   13. RESPONSIVE & PRINT STYLES
+   ========================================================================== */
+@media (max-width: 960px) {
+    .tvk-joined-labels {
+        display: none;
+    }
+
+    .tvk-joined-bar,
+    .tvk-joined-2col-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .tvk-search-result-item {
+        grid-template-columns: 1fr;
+    }
+
+    .tvk-sri-Checkout {
+        text-align: left;
+        border-left: none;
+        border-top: 1px dashed var(--border-color);
+        padding-left: 0;
+        padding-top: 12px;
+    }
+
+    .tvk-joined-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tvk-joined-submit {
+        padding-block: 14px;
+        border-radius: 0 0 8px 8px;
+    }
+
+    .tvk-date-popover-box {
+        width: min(92vw, 560px);
+    }
+
+    .tvk-dual-calendar {
+        grid-template-columns: 1fr;
+    }
+
+    .tvk-vp-grid-textonly {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tvk-info-split,
+    .tvk-checkout-layout,
+    .tvk-footer-top,
+    .tvk-evoucher-details-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 68px;
+    }
+
+    .tvk-nav-links {
+        display: none;
+    }
+
+    .tvk-vp-grid-textonly {
+        grid-template-columns: 1fr;
+    }
+
+    .tvk-header-over-hero .tvk-header-corner-shape {
+        width: 170px;
+    }
+
+    .tvk-floating-help {
+        bottom: 78px;
+        right: 16px;
+    }
+
+    .tvk-mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        inset-inline: 0;
+        background: var(--surface-white);
+        border-top: 1px solid var(--border-subtle);
+        box-shadow: 0 -2px 10px rgba(3, 18, 26, 0.08);
+        z-index: 920;
+        padding-block: 6px;
+    }
+
+    .tvk-mob-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        padding-block: 4px;
+    }
+
+    .tvk-mob-nav-item.active,
+    .tvk-mob-nav-item[aria-current="page"] {
+        color: var(--primary-blue);
+    }
+
+    .tvk-mob-cta {
+        background: var(--primary-blue);
+        color: #FFFFFF;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .admin-container {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    .admin-menu {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .admin-content {
+        padding: 18px 16px;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
+    .admin-sidebar,
+    .tvk-header,
+    .tvk-subnav-bar,
+    .tvk-floating-help,
+    .tvk-mobile-bottom-nav,
+    .tvk-mega-footer,
+    .tvk-seo-directory,
+    .no-print {
+        display: none !important;
+    }
+
+    body,
+    .admin-container,
+    .admin-content,
+    .tvk-container {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .tvk-voucher-layout {
+        display: block !important;
+    }
+
+    .tvk-evoucher-doc,
+    .tvk-financial-report-sheet {
+        box-shadow: none !important;
+        border: 1.5px solid #03121A !important;
+    }
+}

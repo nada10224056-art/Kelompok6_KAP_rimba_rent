@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="skyA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#02457A"/>
+      <stop offset="55%" stop-color="#0194F3"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="tentA" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF5E1F"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#skyA)"/>
+  <circle cx="640" cy="115" r="52" fill="#FDE047" opacity="0.9"/>
+  <circle cx="640" cy="115" r="76" fill="#FDE047" opacity="0.22"/>
+  <!-- Mountains -->
+  <polygon points="0,375 210,145 430,375" fill="#063963" opacity="0.65"/>
+  <polygon points="210,145 260,205 210,192 165,208" fill="#FFFFFF" opacity="0.45"/>
+  <polygon points="280,385 520,125 780,385" fill="#042B4B" opacity="0.75"/>
+  <polygon points="520,125 575,190 520,175 468,192" fill="#FFFFFF" opacity="0.5"/>
+  <!-- Pine Trees -->
+  <polygon points="85,370 115,275 145,370" fill="#064E3B"/>
+  <polygon points="92,335 115,250 138,335" fill="#047857"/>
+  <polygon points="650,375 682,275 714,375" fill="#064E3B"/>
+  <polygon points="657,338 682,252 707,338" fill="#047857"/>
+  <!-- Ground -->
+  <path d="M0,365 Q400,335 800,370 L800,500 L0,500 Z" fill="#052E24"/>
+  <!-- Couple Dome Tent -->
+  <polygon points="255,385 390,220 525,385" fill="url(#tentA)"/>
+  <polygon points="390,220 390,385 525,385" fill="#000000" opacity="0.22"/>
+  <polygon points="342,385 390,272 438,385" fill="#0F172A"/>
+  <polygon points="354,385 390,288 426,385" fill="#FEF08A" opacity="0.9"/>
+  <!-- Campfire -->
+  <circle cx="575" cy="385" r="30" fill="#FF5E1F" opacity="0.28"/>
+  <path d="M563,385 Q575,338 587,385 Z" fill="#FF5E1F"/>
+  <path d="M569,385 Q575,352 581,385 Z" fill="#FDE047"/>
+  <rect x="556" y="383" width="38" height="6" rx="3" fill="#78350F"/>
+  <!-- Label Pill -->
+  <rect x="40" y="36" width="290" height="42" rx="21" fill="#03121A" opacity="0.68"/>
+  <text x="62" y="63" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">PAKET A • 2 ORANG</text>
+  <text x="40" y="455" fill="#FFFFFF" font-family="sans-serif" font-size="20" font-weight="bold" opacity="0.95">Couple Camp 2P + Tenda Dome + SB Polar</text>
+</svg>
