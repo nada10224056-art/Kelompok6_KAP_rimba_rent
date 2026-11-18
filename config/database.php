@@ -1,36 +1,46 @@
 <?php
 /**
  * Database Configuration
- * Koneksi ke MySQL menggunakan MySQLi (Support MAMP Socket & TCP)
+ * Otomatis mendukung XAMPP / Laragon (Windows) maupun MAMP (macOS)
  */
 
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
-define('DB_PASS', 'root'); // MAMP default password
+define('DB_PASS_XAMPP', '');     // Default password XAMPP / Laragon (kosong)
+define('DB_PASS_MAMP', 'root');  // Default password MAMP
 define('DB_NAME', 'rimba_rent');
-define('DB_PORT', 8889);
-define('DB_SOCKET', '/Applications/MAMP/tmp/mysql/mysql.sock');
+define('DB_PORT_XAMPP', 3306);
+define('DB_PORT_MAMP', 8889);
+define('DB_SOCKET_MAMP', '/Applications/MAMP/tmp/mysql/mysql.sock');
 
 mysqli_report(MYSQLI_REPORT_OFF);
 
 $conn = false;
 
-// Coba koneksi menggunakan socket MAMP jika tersedia
-if (file_exists(DB_SOCKET)) {
-    $conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT, DB_SOCKET);
+// 1. Jika menggunakan MAMP di macOS (Socket tersedia)
+if (file_exists(DB_SOCKET_MAMP)) {
+    $conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASS_MAMP, DB_NAME, DB_PORT_MAMP, DB_SOCKET_MAMP);
 }
 
-// Fallback ke koneksi standar TCP / localhost
+// 2. Jika menggunakan XAMPP / Laragon di Windows atau Linux (password kosong, port 3306)
 if (!$conn) {
-    $conn = @mysqli_connect('127.0.0.1', DB_USER, DB_PASS, DB_NAME, DB_PORT);
+    $conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASS_XAMPP, DB_NAME, DB_PORT_XAMPP);
 }
 if (!$conn) {
-    $conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+    $conn = @mysqli_connect('127.0.0.1', DB_USER, DB_PASS_XAMPP, DB_NAME, DB_PORT_XAMPP);
+}
+
+// 3. Fallback ke TCP MAMP (password 'root', port 8889 atau 3306)
+if (!$conn) {
+    $conn = @mysqli_connect('127.0.0.1', DB_USER, DB_PASS_MAMP, DB_NAME, DB_PORT_MAMP);
+}
+if (!$conn) {
+    $conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASS_MAMP, DB_NAME);
 }
 
 // Cek koneksi
 if (!$conn) {
-    die("Koneksi database gagal: " . mysqli_connect_error());
+    die("Koneksi database gagal: Pastikan MySQL di XAMPP/MAMP sudah dijalankan dan database 'rimba_rent' sudah dibuat. Detail: " . mysqli_connect_error());
 }
 
 // Set charset ke UTF-8
